@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Extractor MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Invoice Extractor</h1>
+      <p>Upload multiple invoice PDFs and download one CSV/XLSX file.</p>
+
+      <label>
+        API Base URL
+        <input id="apiBase" type="text" value="http://localhost:8000" />
+      </label>
+
+      <label>
+        Upload PDFs (30-50 recommended)
+        <input id="pdfInput" type="file" accept=".pdf" multiple />
+      </label>
+
+      <div class="row">
+        <label>
+          Output
+          <select id="outputFormat">
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="csv">CSV (.csv)</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input id="useOcr" type="checkbox" />
+          Use OCR fallback
+        </label>
+      </div>
+
+      <button id="processBtn">Process & Download</button>
+      <pre id="status"></pre>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
